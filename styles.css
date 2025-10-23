@@ -1,0 +1,108 @@
+/* Definição das Cores Padrão (Sem o botão ligado) */
+:root {
+    /* Cores do Modo Padrão (Referência da Imagem: fundo branco, destaque vermelho, texto branco) */
+    --bg-color-default: #ffffff; 
+    --text-color-default: #000000; /* Texto principal em preto */
+    --highlight-bg-default: #e74c3c; /* Vermelho vivo do destaque */
+    --highlight-text-default: #ffffff; /* Cor do texto DENTRO do destaque */
+
+    /* Cores do Modo Alternativo (Com o botão ligado) */
+    --bg-color-alt: #fcfd5a; /* Novo fundo */
+    --text-color-alt: #d57bff; /* Novo texto principal */
+    --highlight-bg-alt: #c9610b; /* Novo fundo de destaque */
+    --highlight-text-alt: #d57bff; /* Nova cor do texto DENTRO do destaque */
+}
+
+/* Base Body e Margens */
+body {
+    /* Aplica a fonte em todo o corpo */
+    font-family: 'League Gothic', Arial, sans-serif;
+    background-color: var(--bg-color-default);
+    color: var(--text-color-default);
+    transition: background-color 0.3s, color 0.3s;
+    margin: 0;
+    
+    /* Aplica o padding para simular as margens (exceto laterais) */
+    padding-top: 2cm;
+    padding-bottom: 4cm;
+}
+
+/* Alternância de Tema */
+.alt-theme {
+    background-color: var(--bg-color-alt);
+    color: var(--text-color-alt);
+}
+
+.content-container {
+    /* Aplica as margens laterais (esquerda 4cm, direita 3cm) */
+    /* Calcula a largura máxima baseada nas margens */
+    max-width: calc(100% - 7cm); 
+    margin-left: 4cm;
+    margin-right: 3cm;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* Estilo de Destaque */
+.main-topic, .sub-topic, .detail {
+    /* Estilo do bloco: como na referência da imagem */
+    display: block; /* Garante que o bloco ocupe a largura total do container */
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s, color 0.3s;
+    text-align: justify; /* Justifica o texto */
+}
+
+/* Títulos Principais (Cor Padrão) */
+.main-topic {
+    background-color: var(--highlight-bg-default);
+    color: var(--highlight-text-default);
+    font-size: 18pt;
+}
+
+/* Subtítulos (Cor Padrão) */
+.sub-topic {
+    background-color: var(--highlight-bg-default);
+    color: var(--highlight-text-default);
+    font-size: 16.5pt;
+}
+
+/* Linhas de Detalhe (Cor Padrão) */
+.detail {
+    background-color: var(--highlight-bg-default);
+    color: var(--highlight-text-default);
+    font-size: 15pt;
+}
+
+/* CORES DO MODO ALTERNATIVO (Aplicadas se o <body> tiver a classe .alt-theme) */
+.alt-theme .main-topic,
+.alt-theme .sub-topic,
+.alt-theme .detail {
+    background-color: var(--highlight-bg-alt);
+    color: var(--highlight-text-alt);
+}
+
+
+/* Estilo do Botão */
+.color-toggle-btn {
+    position: fixed; 
+    bottom: 4cm; /* Posicionamento ajustado para respeitar a margem inferior */
+    left: 4cm; /* Posicionamento ajustado para respeitar a margem esquerda */
+    padding: 10px 15px;
+    background-color: var(--highlight-bg-default); /* Usa a cor de destaque */
+    color: var(--highlight-text-default);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.alt-theme .color-toggle-btn {
+    background-color: var(--highlight-bg-alt);
+    color: var(--highlight-text-alt);
+}
